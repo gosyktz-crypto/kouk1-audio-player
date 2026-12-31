@@ -1,15 +1,19 @@
 {
   "name": "kouk1-audio-player",
-  "version": "1.0.0",
-  "description": "Кроссплатформенный локальный аудиоплеер Kouk1 Audio Player (Windows / Linux)",
+  "productName": "Kouk1 Audio Player",
+  "version": "1.1.0",
+  "description": "Локальный аудиоплеер с настройкой тем, эквалайзером, виниловым режимом и редактором тегов",
   "main": "main.js",
-  "author": "Kouk1",
+  "author": "gosyktz-crypto",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "dist:win": "electron-builder --win",
-    "dist:linux": "electron-builder --linux tar.gz",
-    "dist:all": "electron-builder --win --linux tar.gz"
+    "dist:win": "electron-builder --win --publish never",
+    "dist:linux": "electron-builder --linux tar.gz --publish never",
+    "dist:all": "electron-builder --win --linux tar.gz --publish never"
+  },
+  "dependencies": {
+    "node-id3": "^0.2.6"
   },
   "devDependencies": {
     "electron": "^33.2.0",
@@ -18,6 +22,7 @@
   "build": {
     "appId": "com.kouk1.audioplayer",
     "productName": "Kouk1 Audio Player",
+    "copyright": "Copyright © 2026 gosyktz-crypto",
     "directories": {
       "output": "dist"
     },
@@ -25,6 +30,7 @@
       "main.js",
       "preload.js",
       "src/**/*",
+      "build/icon.png",
       "package.json"
     ],
     "win": {
@@ -32,20 +38,22 @@
         "nsis",
         "portable"
       ],
-      "artifactName": "${productName}-${version}-win-${arch}.${ext}"
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true
+      "icon": "build/icon.png",
+      "artifactName": "Kouk1-Audio-Player-${version}-win-${arch}.${ext}"
     },
     "linux": {
       "target": [
         "tar.gz"
       ],
       "category": "Audio",
-      "artifactName": "${productName}-${version}-linux-${arch}.${ext}"
-    }
+      "icon": "build/icon.png",
+      "artifactName": "Kouk1-Audio-Player-${version}-linux-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Kouk1 Audio Player"
+    },
+    "publish": null
   }
 }
