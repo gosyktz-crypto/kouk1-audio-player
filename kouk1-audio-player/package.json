@@ -1,0 +1,59 @@
+{
+  "name": "kouk1-audio-player",
+  "productName": "Kouk1 Audio Player",
+  "version": "1.1.0",
+  "description": "Локальный аудиоплеер с настройкой тем, эквалайзером, виниловым режимом и редактором тегов",
+  "main": "main.js",
+  "author": "gosyktz-crypto",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:linux": "electron-builder --linux tar.gz --publish never",
+    "dist:all": "electron-builder --win --linux tar.gz --publish never"
+  },
+  "dependencies": {
+    "node-id3": "^0.2.6"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.kouk1.audioplayer",
+    "productName": "Kouk1 Audio Player",
+    "copyright": "Copyright © 2026 gosyktz-crypto",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "Kouk1-Audio-Player-${version}-win-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "tar.gz"
+      ],
+      "category": "Audio",
+      "icon": "build/icon.png",
+      "artifactName": "Kouk1-Audio-Player-${version}-linux-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Kouk1 Audio Player"
+    },
+    "publish": null
+  }
+}
