@@ -1,0 +1,51 @@
+{
+  "name": "kouk1-audio-player",
+  "version": "1.0.0",
+  "description": "Кроссплатформенный локальный аудиоплеер Kouk1 Audio Player (Windows / Linux)",
+  "main": "main.js",
+  "author": "Kouk1",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win",
+    "dist:linux": "electron-builder --linux tar.gz",
+    "dist:all": "electron-builder --win --linux tar.gz"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.kouk1.audioplayer",
+    "productName": "Kouk1 Audio Player",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "artifactName": "${productName}-${version}-win-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "linux": {
+      "target": [
+        "tar.gz"
+      ],
+      "category": "Audio",
+      "artifactName": "${productName}-${version}-linux-${arch}.${ext}"
+    }
+  }
+}
